@@ -1,0 +1,47 @@
+### GET /users
+GET http://localhost:5821/users?secure=true&input=test&authenticated=true
+
+### GET /users/1
+GET http://localhost:5821/users/1?secure=true&input=test&authenticated=true
+
+### POST /users
+POST http://localhost:5821/users?secure=true&input=test&authenticated=true
+Content-Type: application/json
+
+{
+  "id": 2,
+  "userName": "Juan"
+}
+
+
+### PUT /users/2
+PUT http://localhost:5821/users/1?secure=true&input=test&authenticated=true
+Content-Type: application/json
+
+{
+  "id": 1,
+  "userName": "UpdatedName"
+}
+
+
+### DELETE /users/1
+DELETE http://localhost:5821/users/1?secure=true&input=test&authenticated=true
+
+### Trigger Unauthorized Middleware
+GET http://localhost:5821/unauthorized?secure=true&input=test&authenticated=true
+
+### Trigger Forbidden Middleware
+GET http://localhost:5821/users?secure=true&input=test&authenticated=false
+
+### Trigger Input Validation Failure
+
+GET http://localhost:5821/users?secure=true&input=<script>&authenticated=true
+
+### Trigger Simulated HTTPS Failure
+GET http://localhost:5821/users?secure=false&input=test&authenticated=true
+
+### Root Endpoint
+GET http://localhost:5821/?secure=true&input=test&authenticated=true
+
+
+
